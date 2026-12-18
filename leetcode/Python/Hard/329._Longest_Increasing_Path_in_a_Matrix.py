@@ -1,8 +1,10 @@
 from collections import deque
+from functools import cache
 
 
 class Solution:
     def longestIncreasingPath(self, matrix: list[list[int]]) -> int:
+        """
         n, m = len(matrix), len(matrix[0])
         degree = [[0] * m for _ in range(n)]
         d = deque([])
@@ -39,6 +41,23 @@ class Solution:
                             d.append((ni, nj))
 
         return ans
+        """
+        n, m = len(matrix), len(matrix[0])
+        dir = [(1,0),(-1,0),(0,1),(0,-1)]
+        @cache
+        def dp(i,j):
+            ans = 1
+            
+            for di, dj in dir:
+                ni = i + di
+                nj = j + dj
+
+                if 0 <= ni < n and 0 <= nj < m and matrix[ni][nj] < matrix[i][j]:
+                    ans = max(ans, 1 + dp(ni, nj))
+
+            return ans
+
+        return max(dp(i,j) for i in range(n) for j in range(m))
 
 
 
