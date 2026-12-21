@@ -7,29 +7,27 @@ class Solution:
         e = defaultdict(list)
 
         for u, v, w in times:
-            e[u].append((v, w))
+            e[u-1].append((v-1, w))
 
-        min_heap = [(0, k)]
+        min_heap = [(0, k-1)]
 
-        v = set()
+        dist = [float("inf")] * n
 
-        ans = 0
+        dist[k-1] = 0
+
 
         while min_heap:
             w1, n1 = heapq.heappop(min_heap)
-
-            if n1 in v:
+            if w1 > dist[n1]:
                 continue
-            v.add(n1)
-
-            ans = max(ans, w1)
 
             for n2, w2 in e[n1]:
-                if n2 not in v:
+                if w1 + w2 < dist[n2]:
+                    dist[n2] = w1+w2
                     heapq.heappush(min_heap,(w1 + w2, n2))
 
 
-        return ans if len(v) == n else -1
+        return max(dist) if max(dist) != float("inf") else -1
         
 
 
